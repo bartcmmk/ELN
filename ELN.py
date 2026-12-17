@@ -461,7 +461,11 @@ class DashboardFrame(ctk.CTkFrame):
         super().__init__(parent, fg_color="transparent", corner_radius=0)
         self.controller = controller
         self.selected_file = None
-        self.cards = {}  # fpath -> card frame
+        self.cards = {}  # fpath -> card frame (in display order)
+        self.search_index = {}  # fpath -> {"text": searchable text, "compounds": [(display, text)]}
+        self.match_labels = {}  # fpath -> "Contains: …" label shown while searching
+        self.no_match = None
+        self._search_job = None
         self.generation = 0  # bumps on every refresh so late thumbnail threads are ignored
 
         self.create_toolbar()
@@ -479,6 +483,18 @@ class DashboardFrame(ctk.CTkFrame):
         self.count_label = label(titles, "", "small", muted=True)
         self.count_label.pack(anchor="w")
 
+        search = ctk.CTkFrame(bar, fg_color="transparent")
+        search.pack(side="left", padx=(36, 0))
+        self.search_entry = ctk.CTkEntry(search, width=380, height=36, font=font("body"),
+                                         placeholder_text="🔍  Search code, title or chemical (name, CAS, SMILES)")
+        self.search_entry.pack(side="left")
+        self.search_entry.bind("<KeyRelease>", self._schedule_filter)
+        self.search_entry.bind("<Escape>", lambda e: self.clear_search())
+        self.btn_clear = ctk.CTkButton(search, text="✕", width=32, height=32, corner_radius=8,
+                                       fg_color="transparent", hover_color=SECONDARY_HOVER,
+                                       text_color=MUTED, font=font("icon"), command=self.clear_search)
+        self.controller.bind_all("<Control-f>", lambda e: self.focus_search(), add="+")
+
         self.btn_delete = danger_button(bar, "Delete", self.on_delete_reaction, width=90)
         self.btn_delete.pack(side="right", padx=(8, 0))
         self.btn_copy = secondary_button(bar, "Copy", self.on_copy_reaction, width=90)
@@ -491,13 +507,17 @@ class DashboardFrame(ctk.CTkFrame):
         preserved = self.selected_file if preserve_selection else None
         self.selected_file = None
         self.cards.clear()
+        self.search_index.clear()
+        self.match_labels.clear()
         self.generation += 1
         for widget in self.list_frame.winfo_children():
             widget.destroy()
 
         json_files = sorted(f for f in os.listdir(REACTIONS_DIR) if f.endswith(".json"))
-        self.count_label.configure(text=f"{len(json_files)} saved reaction{'s' if len(json_files) != 1 else ''}"
-                                        "  ·  double-click a card to open it")
+        self.no_match = card(self.list_frame)
+        label(self.no_match, "No matching reactions", "h2").pack(pady=(28, 4))
+        label(self.no_match, "Try another code, title or chemical, or press Esc to clear the search.",
+              muted=True).pack(pady=(0, 28))
 
         if not json_files:
             empty = card(self.list_frame)
@@ -514,9 +534,83 @@ class DashboardFrame(ctk.CTkFrame):
                 continue
             self.create_reaction_card(fpath, data)
 
-        if preserved in self.cards:
+        self.apply_filter()
+        if preserved in self.cards and self.cards[preserved].winfo_ismapped():
             self.select_card(preserved)
         self.update_action_buttons()
+
+    # ------------------------------------------------------------------ search
+    def focus_search(self):
+        if self.winfo_ismapped():
+            self.search_entry.focus_set()
+            self.search_entry.select_range(0, "end")
+        return "break"
+
+    def clear_search(self):
+        self.search_entry.delete(0, "end")
+        self.apply_filter()
+        self.focus_set()  # lets the placeholder text come back
+
+    def _schedule_filter(self, _event=None):
+        if self._search_job:
+            self.after_cancel(self._search_job)
+        self._search_job = self.after(150, self.apply_filter)
+
+    def build_search_index(self, fpath, data):
+        compounds = []
+        for cat in data.get("categories", {}).values():
+            for r in cat:
+                fields = [r.get(k, "") for k in ("name", "trivial_name", "cas", "smiles")]
+                text = " ".join(str(f) for f in fields if f).lower()
+                if text:
+                    compounds.append((r.get("trivial_name") or r.get("name") or r.get("cas") or r.get("smiles"), text))
+        head = f"{data.get('reaction_code', '')} {data.get('reaction_name', '')}".lower()
+        self.search_index[fpath] = {"head": head, "compounds": compounds,
+                                    "text": head + " " + " ".join(t for _, t in compounds)}
+
+    def apply_filter(self):
+        """Show only the cards whose code, title or chemicals contain every search word."""
+        self._search_job = None
+        terms = self.search_entry.get().lower().split()
+        if terms:
+            self.btn_clear.pack(side="left", padx=(4, 0))
+        else:
+            self.btn_clear.pack_forget()
+
+        shown = 0
+        for fpath, c in self.cards.items():
+            idx = self.search_index[fpath]
+            match = all(t in idx["text"] for t in terms)
+            c.pack_forget()
+            hint = self.match_labels[fpath]
+            if not match:
+                if fpath == self.selected_file:
+                    self.select_card(None)
+                continue
+            c.pack(fill="x", padx=12, pady=6)
+            shown += 1
+            hits = []
+            for display, text in idx["compounds"]:
+                if any(t in text for t in terms) and display not in hits:
+                    hits.append(display)
+            if hits:
+                more = f" +{len(hits) - 3} more" if len(hits) > 3 else ""
+                hint.configure(text="Contains: " + ", ".join(hits[:3]) + more)
+                hint.pack(anchor="w", pady=(8, 0))
+            else:
+                hint.pack_forget()
+
+        total = len(self.cards)
+        if terms:
+            text = f"{shown} of {total} reactions match"
+        else:
+            text = f"{total} saved reaction{'s' if total != 1 else ''}  ·  double-click a card to open it"
+        self.count_label.configure(text=text)
+
+        self.no_match.pack_forget()
+        if terms and shown == 0 and total:
+            self.no_match.pack(fill="x", padx=12, pady=40)
+        self.list_frame._parent_canvas.yview_moveto(0)
 
     def create_reaction_card(self, fpath, data):
         code = data.get("reaction_code", "")
@@ -552,6 +646,10 @@ class DashboardFrame(ctk.CTkFrame):
             details.append(f"{n_files} analysis file{'s' if n_files != 1 else ''}")
         if details:
             label(meta, "   ·   ".join(details), "small", muted=True).pack(side="left", padx=12)
+
+        self.match_labels[fpath] = ctk.CTkLabel(info, text="", fg_color=TEAL_SOFT, text_color=TEAL,
+                                                corner_radius=8, height=24, padx=10, font=font("small_bold"))
+        self.build_search_index(fpath, data)
 
         # Scheme thumbnail on a white "paper" tile
         paper = ctk.CTkFrame(c, fg_color=PAPER, corner_radius=10, border_width=1, border_color=CARD_BORDER,
@@ -624,7 +722,7 @@ class DashboardFrame(ctk.CTkFrame):
         if old is not None and old.winfo_exists():
             old.configure(border_color=CARD_BORDER, border_width=1, fg_color=CARD_BG)
         self.selected_file = fpath
-        new = self.cards.get(fpath)
+        new = self.cards.get(fpath) if fpath else None
         if new is not None:
             new.configure(border_color=TEAL, border_width=2, fg_color=CARD_BG)
         self.update_action_buttons()

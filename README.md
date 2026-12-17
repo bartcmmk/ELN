@@ -48,6 +48,7 @@ python ELN.py
 ### Dashboard
 When the app starts it shows every saved reaction as a card.
 
+- The **search bar** (or **Ctrl+F**) filters the reactions as you type. It searches the reaction code, the title and every chemical used: compound name, trivial name, CAS number and SMILES. With several words, a reaction must contain all of them (e.g. `tbu serine`). Cards found through a chemical show which one, e.g. *Contains: BF3 etherate*. Press **Esc** or **✕** to clear the search.
 - **+ New reaction** opens an empty editor.
 - Click a card to select it, and double-click it (or press **Open**) to open the reaction.
 - **Copy** duplicates the selected reaction under a new code and name. This is handy for repeating a reaction or scaling it up.
