@@ -1,0 +1,7 @@
+# Tested with Python 3.12 and these versions
+ttkbootstrap>=1.18.1
+rdkit>=2025.9.5
+pillow>=11.3.0
+pubchempy>=1.0.5
+cirpy>=1.0.2
+requests>=2.34.2
