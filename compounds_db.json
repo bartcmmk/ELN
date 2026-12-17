@@ -1,0 +1,175 @@
+{
+    "Galactosamine": {
+        "cas": "7535-00-4",
+        "smiles": "C(C1C(C(C(C(O1)O)N)O)O)O",
+        "mw": "179.12",
+        "density": ""
+    },
+    "Acetic anhydride": {
+        "cas": "108-24-7",
+        "smiles": "CC(=O)OC(=O)C",
+        "mw": "102.089",
+        "density": "1.082"
+    },
+    "Pyridine": {
+        "cas": "110-86-1",
+        "smiles": "C1=CC=NC=C1",
+        "mw": "79.102",
+        "density": "0.9819"
+    },
+    "p-ac-Galactosamine": {
+        "cas": "N/A",
+        "smiles": "O=C(O[C@@H]1[C@H](NC(C)=O)[C@@H](OC(C)=O)[C@@H](OC(C)=O)[C@@H](COC(C)=O)O1)C",
+        "mw": "389.357",
+        "density": ""
+    },
+    "p-ac-galactose": {
+        "cas": "4163-59-1",
+        "smiles": "O=C(O[C@@H]1[C@H](OC(C)=O)[C@@H](OC(C)=O)[C@@H](OC(C)=O)[C@@H](COC(C)=O)O1)C",
+        "mw": "390.341",
+        "density": ""
+    },
+    "ethoxyethane;trifluoroborane": {
+        "trivial_name": "BF3 etherate",
+        "cas": "109-63-7",
+        "smiles": "B(F)(F)F.CCOCC",
+        "mw": "141.93",
+        "density": "1.15"
+    },
+    "Fmoc-serine-p-ac-galactose": {
+        "cas": "O=C(C)O[C@@H]1[C@@H](OC(C)=O)[C@@H](OC(C)=O)[C@@H](COC(C)=O)O[C@@H]1OCC(NC(OCC2C(C=CC=C3)=C3C4=C2C=CC=C4)=O)C(O)=O",
+        "smiles": "CC(=O)OC[C@H]1O[C@H](OCC(NC(=O)OCC2c3ccccc3c4ccccc24)C(O)=O)[C@H](OC(C)=O)[C@@H](OC(C)=O)[C@H]1OC(C)=O",
+        "mw": "657.6268",
+        "density": ""
+    },
+    "Fmoc-serine": {
+        "cas": "73724-45-5",
+        "smiles": "C1=CC=C2C(=C1)C(C3=CC=CC=C32)COC(=O)NC(CO)C(=O)O",
+        "mw": "327.3",
+        "density": ""
+    },
+    "ethyl acetate": {
+        "cas": "141-78-6",
+        "smiles": "CCOC(=O)C",
+        "mw": "88.11",
+        "density": "0.902"
+    },
+    "tert-butyl 2,2,2-trichloroethanimidate": {
+        "cas": "98946-18-0",
+        "smiles": "CC(C)(C)OC(=N)C(Cl)(Cl)Cl",
+        "mw": "218.5",
+        "density": "1.221"
+    },
+    "cyclohexane": {
+        "cas": "110-82-7",
+        "smiles": "C1CCCCC1",
+        "mw": "84.16",
+        "density": "0.779"
+    },
+    "dicesium;carbonate": {
+        "cas": "534-17-8",
+        "smiles": "C(=O)([O-])[O-].[Cs+].[Cs+]",
+        "mw": "325.82",
+        "density": "4.24"
+    },
+    "THF": {
+        "cas": "109-99-9",
+        "smiles": "C1CCOC1",
+        "mw": "72.11",
+        "density": "0.888"
+    },
+    "Water": {
+        "cas": "7732-18-5",
+        "smiles": "O",
+        "mw": "18.015",
+        "density": "1.0"
+    },
+    "bromomethylbenzene": {
+        "cas": "100-39-0",
+        "smiles": "C1=CC=C(C=C1)CBr",
+        "mw": "171.03",
+        "density": "1.441"
+    },
+    "N,N-dimethylformamide": {
+        "cas": "68-12-2",
+        "smiles": "CN(C)C=O",
+        "mw": "73.09",
+        "density": "0.95"
+    },
+    "tert-butyl (2S)-2-(9H-fluoren-9-ylmethoxycarbonylamino)-3-hydroxypropanoate": {
+        "trivial_name": "fmoc-serine-OtBu",
+        "cas": "O=C(OC(C)(C)C)[C@@H](NC(OCC1C(C=CC=C2)=C2C3=C1C=CC=C3)=O)CO",
+        "smiles": "CC(C)(C)OC(=O)[C@H](CO)NC(=O)OCC1c2ccccc2c3ccccc13",
+        "mw": "383.4432",
+        "density": ""
+    },
+    "tert-butyl (2S)-2-(9H-fluoren-9-ylmethoxycarbonylamino)-3-[(2-methylpropan-2-yl)oxy]propanoate": {
+        "cas": "O=C(OC(C)(C)C)[C@@H](NC(OCC1C(C=CC=C2)=C2C3=C1C=CC=C3)=O)COC(C)(C)C",
+        "smiles": "CC(C)(C)OC[C@H](NC(=O)OCC1c2ccccc2c3ccccc13)C(=O)OC(C)(C)C",
+        "mw": "439.5504",
+        "density": ""
+    },
+    "(2S)-2-(9H-fluoren-9-ylmethoxycarbonylamino)-3-hydroxypropanoic acid": {
+        "trivial_name": "",
+        "cas": "73724-45-5",
+        "smiles": "C1=CC=C2C(=C1)C(C3=CC=CC=C32)COC(=O)NC(CO)C(=O)O",
+        "mw": "327.3",
+        "density": ""
+    },
+    "acetonitrile": {
+        "trivial_name": "ACN",
+        "cas": "75-05-8",
+        "smiles": "CC#N",
+        "mw": "41.05",
+        "density": "0.787"
+    },
+    "(2S,3S,4R,5R)-2,3,4,5,6-pentahydroxyhexanal": {
+        "trivial_name": "Mannose",
+        "cas": "3458-28-4",
+        "smiles": "C(C(C(C(C(C=O)O)O)O)O)O",
+        "mw": "180.16",
+        "density": ""
+    },
+    "N,N-dimethylpyridin-4-amine": {
+        "trivial_name": "DMAP",
+        "cas": "1122-58-3",
+        "smiles": "CN(C)C1=CC=NC=C1",
+        "mw": "122.17",
+        "density": ""
+    },
+    "[(2R,3R,4S,5S,6R)-3,4,5,6-tetraacetyloxyoxan-2-yl]methyl acetate": {
+        "trivial_name": "P-ac-mannose",
+        "cas": "4163-65-9",
+        "smiles": "O=C(O[C@@H]1[C@@H](OC(C)=O)[C@@H](OC(C)=O)[C@H](OC(C)=O)[C@@H](COC(C)=O)O1)C",
+        "mw": "390.341",
+        "density": ""
+    },
+    "dichloromethane": {
+        "trivial_name": "DCM",
+        "cas": "75-09-2",
+        "smiles": "C(Cl)Cl",
+        "mw": "84.93",
+        "density": "1.322"
+    },
+    "Fmoc-serine-p-ac-mannose-oh": {
+        "trivial_name": "",
+        "cas": "N/A",
+        "smiles": "OC([C@@H](NC(OCC1C(C=CC=C2)=C2C3=C1C=CC=C3)=O)COC4[C@@H](OC(C)=O)[C@@H](OC(C)=O)[C@H](OC(C)=O)[C@@H](COC(C)=O)O4)=O",
+        "mw": "657.625",
+        "density": ""
+    },
+    "Fmoc-Ser-(Man-3Ac)-OH": {
+        "trivial_name": "Mono-deacetyl-fmoc-ser-manac-oh",
+        "cas": "N/A",
+        "smiles": "OC([C@H](COC1[C@H]([C@H]([C@@H]([C@H](O1)COC(C)=O)OC(C)=O)OC(C)=O)O)NC(OCC2C3=C(C4=C2C=CC=C4)C=CC=C3)=O)=O",
+        "mw": "615.588",
+        "density": ""
+    },
+    "(2S,3R)-2-(9H-fluoren-9-ylmethoxycarbonylamino)-3-hydroxybutanoic acid": {
+        "trivial_name": "Fmoc-Threonine",
+        "cas": "73731-37-0",
+        "smiles": "O[C@H](C)[C@@H](C(O)=O)NC(OCC1C(C=CC=C2)=C2C3=C1C=CC=C3)=O",
+        "mw": "341.363",
+        "density": ""
+    }
+}

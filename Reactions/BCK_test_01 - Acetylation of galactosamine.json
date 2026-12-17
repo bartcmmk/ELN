@@ -1,0 +1,87 @@
+{
+    "reaction_code": "BCK_test_01",
+    "reaction_name": "Acetylation of galactosamine",
+    "main_id": "a7f15f36-a8c7-4959-952c-5b91130e41be",
+    "start_time": "04-08-2026 17:20",
+    "end_time": "04-08-2026 21:20",
+    "duration": "4 hours",
+    "temperature": "RT",
+    "status": "Successful",
+    "description": "1.",
+    "categories": {
+        "Starting Materials": [
+            {
+                "is_main": true,
+                "auto_lookup": true,
+                "name": "Galactosamine",
+                "cas": "7535-00-4",
+                "smiles": "C(C1C(C(C(C(O1)O)N)O)O)O",
+                "mw": "179.12",
+                "mass": "1",
+                "volume": "",
+                "density": "",
+                "moles": "0.0056",
+                "eq": "1",
+                "yield_val": ""
+            }
+        ],
+        "Reactants": [
+            {
+                "is_main": false,
+                "auto_lookup": true,
+                "name": "Acetic anhydride",
+                "cas": "108-24-7",
+                "smiles": "CC(=O)OC(=O)C",
+                "mw": "102.089",
+                "mass": "14.2925",
+                "volume": "13.2093",
+                "density": "1.082",
+                "moles": "0.14",
+                "eq": "25",
+                "yield_val": ""
+            }
+        ],
+        "Solvents": [
+            {
+                "is_main": false,
+                "auto_lookup": true,
+                "name": "Pyridine",
+                "cas": "110-86-1",
+                "smiles": "C1=CC=NC=C1",
+                "mw": "79.102",
+                "mass": "12.7647",
+                "volume": "13",
+                "density": "0.9819",
+                "moles": "0.1614",
+                "eq": "28.8214",
+                "yield_val": ""
+            }
+        ],
+        "Products": [
+            {
+                "is_main": false,
+                "auto_lookup": true,
+                "name": "p-ac-Galactosamine",
+                "cas": "N/A",
+                "smiles": "O=C(O[C@@H]1[C@H](NC(C)=O)[C@@H](OC(C)=O)[C@@H](OC(C)=O)[C@@H](COC(C)=O)O1)C",
+                "mw": "389.357",
+                "mass": "2.1804",
+                "volume": "",
+                "density": "",
+                "moles": "0.0056",
+                "eq": "1",
+                "yield_val": "100"
+            }
+        ]
+    },
+    "analyses": [
+        {
+            "type": "Full characterization NMR",
+            "files": []
+        },
+        {
+            "type": "low-res LCMS",
+            "files": []
+        }
+    ]
+}
