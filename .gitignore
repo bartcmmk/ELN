@@ -45,3 +45,6 @@ desktop.ini
 Reactions/*
 !Reactions/BCK_test_01 - Acetylation of galactosamine_overview.png
 !Reactions/BCK_test_01 - Acetylation of galactosamine.json
+
+# Personal app settings (theme, structure engine)
+settings.json

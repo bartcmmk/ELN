@@ -3,9 +3,8 @@ import re
 import urllib.request
 import cirpy
 import pubchempy as pcp
-from rdkit import Chem
-from rdkit.Chem import Descriptors
 import requests
+import chem_backend
 
 def get_smiles(cas_number: str) -> str | None:
     """Retrieves Canonical SMILES from CAS number using PubChem or CIR."""
@@ -55,12 +54,8 @@ def get_name_from_cas(cas_number: str) -> str | None:
     return None
 
 def smiles_to_inchikey(smiles: str) -> str | None:
-    """Converts a SMILES string into a standardized InChIKey using RDKit."""
-    try:
-        mol = Chem.MolFromSmiles(smiles)
-        return Chem.MolToInchiKey(mol) if mol else None
-    except Exception:
-        return None
+    """Converts a SMILES string into a standardized InChIKey (RDKit or PubChem)."""
+    return chem_backend.inchikey(smiles)
 
 def smiles_to_cas_via_inchikey(smiles: str) -> str | None:
     """Resolves a SMILES string to its primary CAS using InChIKey lookup."""
@@ -229,13 +224,10 @@ def get_density_metric(cas_number: str) -> dict:
         return {"error": str(e)}
 
 def smiles_to_molecular_weight(smiles: str) -> float | None:
-    """Calculates molecular weight from SMILES using RDKit, PubChem, or CIR."""
-    try:
-        mol = Chem.MolFromSmiles(smiles)
-        if mol:
-            return round(Descriptors.MolWt(mol), 4)
-    except Exception:
-        pass
+    """Calculates molecular weight from SMILES using RDKit/PubChem (chem_backend), PubChem, or CIR."""
+    mw = chem_backend.molecular_weight(smiles)
+    if mw is not None:
+        return mw
 
     try:
         compounds = pcp.get_compounds(smiles, 'smiles')
